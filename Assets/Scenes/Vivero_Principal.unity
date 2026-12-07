@@ -3120,6 +3120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 909530714}
   - component: {fileID: 909530715}
+  - component: {fileID: 909530716}
   m_Layer: 0
   m_Name: Silo
   m_TagString: Untagged
@@ -3202,6 +3203,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &909530716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909530713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b798b9fee64040e4795774584b645d99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SiloManager
+  capacidadMaxima: 100
+  integridadMaxima: 100
+  umbralCritico: 0.2
 --- !u!1 &979770915
 GameObject:
   m_ObjectHideFlags: 0
