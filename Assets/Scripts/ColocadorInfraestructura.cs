@@ -29,6 +29,11 @@ public class ColocadorInfraestructura : MonoBehaviour
 
     public IReadOnlyDictionary<Vector3Int, EquipoFitomonitoreo> EquiposInstalados => equiposPorCasilla;
 
+    public TipoInfraestructura EquipoSeleccionadoActual =>
+        (catalogoEquipos != null && indiceSeleccionado >= 0 && indiceSeleccionado < catalogoEquipos.Count)
+            ? catalogoEquipos[indiceSeleccionado]
+            : null;
+
     private void Awake()
     {
         if (camaraPrincipal == null)
@@ -109,12 +114,6 @@ public class ColocadorInfraestructura : MonoBehaviour
         if (equiposPorCasilla.ContainsKey(casilla))
         {
             Debug.LogWarning($"[UT 1824] Colocación rechazada en {casilla}: ya existe un equipo instalado.");
-            return false;
-        }
-
-        if (!gestorCreditos.TieneSaldoSuficiente(equipoConfig.costoCreditos))
-        {
-            Debug.LogWarning($"[UT 1824] Colocación rechazada en {casilla}: saldo insuficiente ({gestorCreditos.SaldoActual} < {equipoConfig.costoCreditos}).");
             return false;
         }
 

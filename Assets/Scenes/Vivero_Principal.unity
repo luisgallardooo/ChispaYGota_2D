@@ -3594,6 +3594,7 @@ GameObject:
   - component: {fileID: 1988400341}
   - component: {fileID: 1988400340}
   - component: {fileID: 1988400339}
+  - component: {fileID: 1988400342}
   m_Layer: 0
   m_Name: SistemaInfraestructura_UT1824
   m_TagString: Untagged
@@ -3635,6 +3636,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GestorCreditos
   saldoInicial: 100
+  generacionSolarActiva: 1
+  intervaloGeneracionSegundos: 10
+  creditosPorIntervaloSolar: 5
+  permitirTeclaAbonoPrueba: 1
+  montoAbonoPrueba: 25
 --- !u!4 &1988400341
 Transform:
   m_ObjectHideFlags: 0
@@ -3650,6 +3656,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1988400342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988400338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f35d13b3ec1aca4e992e2ae4f178f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HUDCreditosUI
+  gestorCreditos: {fileID: 0}
+  colocadorInfraestructura: {fileID: 0}
+  duracionAlertaSegundos: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
