@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7125648162924125701}
   - component: {fileID: 3508870397880900387}
   - component: {fileID: 4977469976716052931}
+  - component: {fileID: 6169825484788109903}
   m_Layer: 0
   m_Name: Vector_Prefab
   m_TagString: Untagged
@@ -110,3 +111,18 @@ MonoBehaviour:
   rotateTowardsTarget: 0
   waypointTransforms: []
   autoStartOnPlay: 0
+--- !u!114 &6169825484788109903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7582936820270582543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96d37366b49680e40bc83293345880f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorAmenaza
+  tipoAmenaza: 0
+  intensidad: 1
+  velocidad: 3

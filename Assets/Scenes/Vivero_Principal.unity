@@ -3606,6 +3606,9 @@ MonoBehaviour:
   intervaloAparicion: 1.2
   velocidadVector: 3
   iniciarAlComenzar: 1
+  tipoAmenazaPorDefecto: 1
+  intensidadPorDefecto: 1
+  configuracionPorVector: []
 --- !u!1 &1643141672
 GameObject:
   m_ObjectHideFlags: 0

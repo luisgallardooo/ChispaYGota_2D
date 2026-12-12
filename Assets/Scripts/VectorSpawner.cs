@@ -1,9 +1,17 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class VectorSpawner : MonoBehaviour
 {
+    [Serializable]
+    public struct ConfiguracionVector
+    {
+        public TipoAmenaza tipoAmenaza;
+        public float intensidad;
+    }
+
     [Header("Referencias del mapa y prefab")]
     [SerializeField] private GridManager gridManager;
     [SerializeField] private GameObject vectorPrefab;
@@ -14,6 +22,11 @@ public class VectorSpawner : MonoBehaviour
     [SerializeField] private float intervaloAparicion = 1.2f;
     [SerializeField] private float velocidadVector = 3f;
     [SerializeField] private bool iniciarAlComenzar = true;
+
+    [Header("Amenaza e intensidad por defecto / oleada")]
+    [SerializeField] private TipoAmenaza tipoAmenazaPorDefecto = TipoAmenaza.Calor;
+    [SerializeField] private float intensidadPorDefecto = 1f;
+    [SerializeField] private List<ConfiguracionVector> configuracionPorVector = new List<ConfiguracionVector>();
 
     // 14 coordenadas de casilla verificadas: inicio (7, 0, 0) -> fin (-1, -1, 0)
     private static readonly Vector3Int[] CoordenadasRuta =
@@ -97,7 +110,7 @@ public class VectorSpawner : MonoBehaviour
     {
         for (int i = 0; i < cantidadVectores; i++)
         {
-            GenerarUnVector();
+            GenerarUnVector(i);
 
             if (i < cantidadVectores - 1 && intervaloAparicion > 0f)
             {
@@ -108,11 +121,20 @@ public class VectorSpawner : MonoBehaviour
         _rutinaOleada = null;
     }
 
-    public void GenerarUnVector()
+    public void GenerarUnVector(int indiceVector = 0)
     {
         if (_rutaMundo.Count == 0 || vectorPrefab == null)
         {
             return;
+        }
+
+        TipoAmenaza tipoAsignado = tipoAmenazaPorDefecto;
+        float intensidadAsignada = intensidadPorDefecto;
+
+        if (configuracionPorVector != null && indiceVector >= 0 && indiceVector < configuracionPorVector.Count)
+        {
+            tipoAsignado = configuracionPorVector[indiceVector].tipoAmenaza;
+            intensidadAsignada = configuracionPorVector[indiceVector].intensidad;
         }
 
         Vector2 inicio = _rutaMundo[0];
@@ -122,6 +144,16 @@ public class VectorSpawner : MonoBehaviour
             Quaternion.identity,
             contenedorVectores
         );
+
+        VectorAmenaza amenaza = instancia.GetComponent<VectorAmenaza>();
+        if (amenaza != null)
+        {
+            amenaza.Configurar(tipoAsignado, intensidadAsignada, velocidadVector);
+        }
+        else
+        {
+            Debug.LogWarning("VectorSpawner: el prefab instanciado no tiene VectorAmenaza.", instancia);
+        }
 
         VectorRouteMover mover = instancia.GetComponent<VectorRouteMover>();
         if (mover != null)
