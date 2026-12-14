@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 
@@ -371,40 +371,82 @@ public class GestorInspeccionMovil : MonoBehaviour
         if (!PartidaEnCurso)
             return;
 
-        float ancho = Mathf.Min(560f, Screen.width - 20f);
-        float x = (Screen.width - ancho) / 2f;
-
-        if (!ModoActivo)
+        if (ModoActivo)
         {
-            GUI.Box(
-                new Rect(x, Screen.height - 48, ancho, 34),
-                "M: Activar modo telefono movil");
-
-            return;
+            DibujarVisor();
+            DibujarMicroaspersion();
         }
 
-        DibujarVisor();
-        DibujarMicroaspersion();
-
-        float y = Screen.height - 110f;
-
-        GUI.Box(
-            new Rect(x, y, ancho, 96),
-            "MODO TELEFONO MOVIL ACTIVO");
-
-        GUI.Label(
-            new Rect(x + 12, y + 24, ancho - 24, 22),
-            informacionEscaneo);
-
-        GUI.Label(
-            new Rect(x + 12, y + 46, ancho - 24, 22),
-            "Clic derecho: microaspersion | M o ESC: salir");
-
-        if (Time.time < finMensaje)
+        using (new InterfazVivero.Escala())
         {
-            GUI.Label(
-                new Rect(x + 12, y + 68, ancho - 24, 22),
-                mensaje);
+            float ancho = 620f;
+            float x = (InterfazVivero.Ancho - ancho) / 2f;
+
+            if (!ModoActivo)
+            {
+                float y = InterfazVivero.Alto - 76f;
+
+                InterfazVivero.Panel(
+                    new Rect(x, y, ancho, 60),
+                    InterfazVivero.Agua);
+
+                InterfazVivero.Texto(
+                    new Rect(x + 16, y + 7, ancho - 32, 22),
+                    "INSPECCION MOVIL", 16,
+                    InterfazVivero.Agua, true,
+                    TextAnchor.MiddleCenter);
+
+                InterfazVivero.Texto(
+                    new Rect(x + 16, y + 31, ancho - 32, 22),
+                    "Presiona M para activar el visor.", 15,
+                    InterfazVivero.Blanco, false,
+                    TextAnchor.MiddleCenter);
+
+                return;
+            }
+
+            float posY = InterfazVivero.Alto - 150f;
+
+            InterfazVivero.Panel(
+                new Rect(x, posY, ancho, 134),
+                InterfazVivero.Agua);
+
+            InterfazVivero.Texto(
+                new Rect(x + 16, posY + 8, ancho - 32, 25),
+                "VISOR MOVIL ACTIVO", 17,
+                InterfazVivero.Agua, true,
+                TextAnchor.MiddleCenter);
+
+            InterfazVivero.Rectangulo(
+                new Rect(x + 16, posY + 36, ancho - 32, 1),
+                InterfazVivero.Borde);
+
+            InterfazVivero.Texto(
+                new Rect(x + 16, posY + 42, ancho - 32, 25),
+                informacionEscaneo, 16,
+                estresDetectado
+                    ? InterfazVivero.Oro
+                    : InterfazVivero.Blanco,
+                true, TextAnchor.MiddleCenter);
+
+            if (Time.time < finMensaje)
+            {
+                InterfazVivero.Texto(
+                    new Rect(x + 16, posY + 70, ancho - 32, 24),
+                    mensaje, 15,
+                    InterfazVivero.Blanco, false,
+                    TextAnchor.MiddleCenter);
+            }
+
+            InterfazVivero.Rectangulo(
+                new Rect(x + 16, posY + 98, ancho - 32, 1),
+                InterfazVivero.Borde);
+
+            InterfazVivero.Texto(
+                new Rect(x + 16, posY + 104, ancho - 32, 22),
+                "Clic derecho: microaspersion | M o ESC: salir",
+                14, InterfazVivero.Secundario, false,
+                TextAnchor.MiddleCenter);
         }
     }
 }
