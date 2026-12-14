@@ -3554,6 +3554,71 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &996886760
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 996886762}
+  - component: {fileID: 996886761}
+  m_Layer: 0
+  m_Name: SistemaOleadas_UT1823
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &996886761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996886760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6b2091604c6fca42b9e3f6f3ce3a9be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveManager
+  oleadas:
+  - nombreOleada: Oleada 1
+    tiempoPreparacion: 2
+    cantidadVectores: 3
+    tipoAmenaza: 0
+    intensidad: 1
+    velocidad: 3
+    intervaloAparicion: 1
+    duracionSimuladaVector: 1.5
+  - nombreOleada: 'Oleada 2 '
+    tiempoPreparacion: 2
+    cantidadVectores: 2
+    tipoAmenaza: 0
+    intensidad: 1
+    velocidad: 3
+    intervaloAparicion: 1
+    duracionSimuladaVector: 1.5
+  iniciarAutomaticamente: 1
+  simularFinDeVectores: 0
+  vectorSpawner: {fileID: 1442947418}
+  gameResultManager: {fileID: 1315626543}
+--- !u!4 &996886762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996886760}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.49956, y: 0.04719, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1315626542
 GameObject:
   m_ObjectHideFlags: 0
@@ -3650,7 +3715,7 @@ MonoBehaviour:
   cantidadVectores: 5
   intervaloAparicion: 1.2
   velocidadVector: 3
-  iniciarAlComenzar: 1
+  iniciarAlComenzar: 0
   tipoAmenazaPorDefecto: 1
   intensidadPorDefecto: 1
   configuracionPorVector: []
@@ -3806,64 +3871,6 @@ MonoBehaviour:
   gestorCreditos: {fileID: 0}
   colocadorInfraestructura: {fileID: 0}
   duracionAlertaSegundos: 3
---- !u!1 &996886760
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 996886762}
-  - component: {fileID: 996886761}
-  m_Layer: 0
-  m_Name: SistemaOleadas_UT1823
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &996886761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 996886760}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6b2091604c6fca42b9e3f6f3ce3a9be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  oleadas:
-  - nombreOleada: Oleada 1
-    tiempoPreparacion: 2
-    cantidadVectores: 3
-    tipoVector: 
-    intervaloAparicion: 1
-  - nombreOleada: 'Oleada 2 '
-    tiempoPreparacion: 2
-    cantidadVectores: 2
-    tipoVector: 
-    intervaloAparicion: 1
-  iniciarAutomaticamente: 1
-  generadorVectores: {fileID: 0}
-  gameResultManager: {fileID: 0}
---- !u!4 &996886762
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 996886760}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.49956, y: 0.04719, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
