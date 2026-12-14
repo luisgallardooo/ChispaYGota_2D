@@ -93,6 +93,90 @@ public class HUDCreditosUI : MonoBehaviour
         return tex;
     }
 
+    private Vector2 scrollConstruccion;
+
+    private void DibujarConstruccion()
+    {
+        if (colocadorInfraestructura == null)
+            return;
+
+        float x = InterfazVivero.Ancho - 356f;
+
+        InterfazVivero.Panel(
+            new Rect(x, 280, 340, 220),
+            InterfazVivero.Verde);
+
+        InterfazVivero.Texto(
+            new Rect(x + 14, 290, 312, 24),
+            "INFRAESTRUCTURA", 16,
+            InterfazVivero.Verde, true);
+
+        int cantidad =
+            colocadorInfraestructura.CantidadEquipos;
+
+        Rect vista =
+            new Rect(x + 14, 324, 312, 130);
+
+        Rect contenido = new Rect(
+            0, 0, 286,
+            Mathf.Max(130f, cantidad * 48f));
+
+        scrollConstruccion = GUI.BeginScrollView(
+            vista, scrollConstruccion, contenido);
+
+        for (int i = 0; i < cantidad; i++)
+        {
+            var equipo =
+                colocadorInfraestructura.ObtenerEquipoCatalogo(i);
+
+            if (equipo == null)
+                continue;
+
+            bool seleccionado =
+                equipo == colocadorInfraestructura
+                    .EquipoSeleccionadoActual;
+
+            Color colorAnterior = GUI.backgroundColor;
+            bool habilitadoAnterior = GUI.enabled;
+
+            GUI.backgroundColor = seleccionado
+                ? InterfazVivero.Verde
+                : InterfazVivero.Secundario;
+
+            GUI.enabled = habilitadoAnterior &&
+                !GestorInspeccionMovil.ModoActivo &&
+                equipo.prefab != null;
+
+            string texto =
+                $"{i + 1}. {equipo.nombre}\n" +
+                $"{equipo.costoCreditos} creditos" +
+                (seleccionado ? " | Seleccionado" : "");
+
+            if (GUI.Button(
+                new Rect(0, i * 48f, 286, 42),
+                texto))
+            {
+                colocadorInfraestructura.SeleccionarEquipo(i);
+            }
+
+            GUI.backgroundColor = colorAnterior;
+            GUI.enabled = habilitadoAnterior;
+        }
+
+        GUI.EndScrollView();
+
+        string instrucciones =
+            GestorInspeccionMovil.ModoActivo
+                ? "Construccion suspendida: modo movil activo."
+                : "Clic izquierdo en terreno libre para instalar.";
+
+        InterfazVivero.Texto(
+            new Rect(x + 14, 464, 312, 24),
+            instrucciones, 13,
+            InterfazVivero.Secundario, false,
+            TextAnchor.MiddleCenter, true);
+    }
+
     private void OnGUI()
     {
         if (gestorCreditos == null)
@@ -139,6 +223,8 @@ public class HUDCreditosUI : MonoBehaviour
                     13, InterfazVivero.Oro, true,
                     TextAnchor.MiddleLeft, true);
             }
+
+            DibujarConstruccion();
 
             if (!string.IsNullOrEmpty(mensajeAlerta))
             {

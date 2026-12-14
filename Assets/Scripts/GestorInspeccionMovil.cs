@@ -95,6 +95,13 @@ public class GestorInspeccionMovil : MonoBehaviour
             EventSystem.current.IsPointerOverGameObject())
             return;
 
+        if (InterfazVivero.PunteroSobreHUD(posicionVisor))
+        {
+            estresDetectado = false;
+            informacionEscaneo = "Cursor sobre la interfaz.";
+            return;
+        }
+
         EscanearPosicion(posicionVisor);
 
         if (Mouse.current.rightButton.wasPressedThisFrame)

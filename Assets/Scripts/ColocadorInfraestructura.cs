@@ -29,6 +29,16 @@ public class ColocadorInfraestructura : MonoBehaviour
 
     public IReadOnlyDictionary<Vector3Int, EquipoFitomonitoreo> EquiposInstalados => equiposPorCasilla;
 
+    public int CantidadEquipos => catalogoEquipos.Count;
+
+    public TipoInfraestructura ObtenerEquipoCatalogo(int indice)
+    {
+        if (indice < 0 || indice >= catalogoEquipos.Count)
+            return null;
+
+        return catalogoEquipos[indice];
+    }
+
     public TipoInfraestructura EquipoSeleccionadoActual =>
         (catalogoEquipos != null && indiceSeleccionado >= 0 && indiceSeleccionado < catalogoEquipos.Count)
             ? catalogoEquipos[indiceSeleccionado]
@@ -64,6 +74,9 @@ public class ColocadorInfraestructura : MonoBehaviour
                 return;
 
             Vector2 posRaton = Mouse.current.position.ReadValue();
+            if (InterfazVivero.PunteroSobreHUD(posRaton))
+                return;
+
             IntentarColocarEnPosicionPantalla(posRaton);
         }
     }

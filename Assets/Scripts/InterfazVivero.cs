@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -39,6 +39,40 @@ public static class InterfazVivero
 
     public static float Ancho => Screen.width / Factor;
     public static float Alto => Screen.height / Factor;
+
+    public static bool PunteroSobreHUD(Vector2 posicionPantalla)
+    {
+        Vector2 punto = new Vector2(
+            posicionPantalla.x / Factor,
+            (Screen.height - posicionPantalla.y) / Factor);
+
+        Rect silo = new Rect(16, 16, 290, 164);
+
+        Rect titulo = new Rect(
+            Ancho / 2f - 160f, 16, 320, 55);
+
+        Rect creditos = new Rect(
+            Ancho - 356, 16, 340, 164);
+
+        Rect alertas = new Rect(
+            Ancho - 356, 192, 340, 76);
+
+        Rect construccion = new Rect(
+            Ancho - 356, 280, 340, 220);
+
+        Rect movil = GestorInspeccionMovil.ModoActivo
+            ? new Rect(Ancho / 2f - 310f,
+                       Alto - 150f, 620, 134)
+            : new Rect(Ancho / 2f - 310f,
+                       Alto - 76f, 620, 60);
+
+        return silo.Contains(punto) ||
+               titulo.Contains(punto) ||
+               creditos.Contains(punto) ||
+               alertas.Contains(punto) ||
+               construccion.Contains(punto) ||
+               movil.Contains(punto);
+    }
 
     public sealed class Escala : IDisposable
     {
