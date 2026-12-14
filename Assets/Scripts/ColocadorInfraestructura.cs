@@ -48,6 +48,9 @@ public class ColocadorInfraestructura : MonoBehaviour
 
     private void Update()
     {
+        if (GestorInspeccionMovil.ModoActivo)
+            return;
+
         if (Keyboard.current != null)
         {
             if (Keyboard.current.digit1Key.wasPressedThisFrame) SeleccionarEquipo(0);
