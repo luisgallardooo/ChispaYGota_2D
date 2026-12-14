@@ -81,78 +81,47 @@ public class GameResultManager : MonoBehaviour
         if (EstadoActual == EstadoPartida.EnCurso)
             return;
 
-        bool victoria = EstadoActual == EstadoPartida.Victoria;
+        using (new InterfazVivero.Escala())
+        {
+            GUI.depth = -1000;
 
-        Color colorResultado = victoria
-            ? new Color(0.14f, 0.42f, 0.28f)
-            : new Color(0.65f, 0.18f, 0.18f);
+            bool victoria =
+                EstadoActual == EstadoPartida.Victoria;
 
-        float ancho = Mathf.Min(480f, Screen.width * 0.85f);
-        float alto = 200f;
+            Color acento = victoria
+                ? InterfazVivero.Verde
+                : InterfazVivero.Alerta;
 
-        Rect panel = new Rect(
-            (Screen.width - ancho) / 2f,
-            (Screen.height - alto) / 2f,
-            ancho,
-            alto
-        );
+            float x = InterfazVivero.Ancho / 2 - 290;
+            float y = InterfazVivero.Alto / 2 - 130;
 
-        Color colorAnterior = GUI.color;
-        int profundidadAnterior = GUI.depth;
+            InterfazVivero.Rectangulo(
+                new Rect(0, 0,
+                         InterfazVivero.Ancho,
+                         InterfazVivero.Alto),
+                new Color(0.02f, 0.07f, 0.06f, 0.82f));
 
-        GUI.depth = -1000;
+            InterfazVivero.Panel(
+                new Rect(x, y, 580, 260), acento);
 
-        // Oscurecer el fondo.
-        GUI.color = new Color(0f, 0f, 0f, 0.45f);
+            InterfazVivero.Texto(
+                new Rect(x + 20, y + 22, 540, 30),
+                "CHISPA & GOTA", 20,
+                InterfazVivero.Secundario, true,
+                TextAnchor.MiddleCenter);
 
-        GUI.DrawTexture(
-            new Rect(0, 0, Screen.width, Screen.height),
-            Texture2D.whiteTexture
-        );
+            InterfazVivero.Texto(
+                new Rect(x + 20, y + 65, 540, 65),
+                victoria ? "VICTORIA" : "DERROTA",
+                44, acento, true,
+                TextAnchor.MiddleCenter);
 
-        // Borde del panel.
-        GUI.color = colorResultado;
-        GUI.DrawTexture(panel, Texture2D.whiteTexture);
-
-        // Fondo blanco del panel.
-        GUI.color = Color.white;
-
-        GUI.DrawTexture(
-            new Rect(
-                panel.x + 3,
-                panel.y + 3,
-                panel.width - 6,
-                panel.height - 6
-            ),
-            Texture2D.whiteTexture
-        );
-
-        GUIStyle titulo = new GUIStyle(GUI.skin.label);
-        titulo.alignment = TextAnchor.MiddleCenter;
-        titulo.fontSize = 32;
-        titulo.fontStyle = FontStyle.Bold;
-        titulo.normal.textColor = colorResultado;
-
-        GUIStyle descripcion = new GUIStyle(GUI.skin.label);
-        descripcion.alignment = TextAnchor.MiddleCenter;
-        descripcion.fontSize = 18;
-        descripcion.wordWrap = true;
-        descripcion.normal.textColor = Color.black;
-
-        GUI.Label(
-            new Rect(panel.x, panel.y + 25, ancho, 60),
-            victoria ? "¡VICTORIA!" : "DERROTA",
-            titulo
-        );
-
-        GUI.Label(
-            new Rect(panel.x + 20, panel.y + 90, ancho - 40, 85),
-            mensajeResultado,
-            descripcion
-        );
-
-        GUI.color = colorAnterior;
-        GUI.depth = profundidadAnterior;
+            InterfazVivero.Texto(
+                new Rect(x + 35, y + 145, 510, 80),
+                mensajeResultado, 20,
+                InterfazVivero.Blanco, false,
+                TextAnchor.MiddleCenter, true);
+        }
     }
 
 #if UNITY_EDITOR

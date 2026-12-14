@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class HUDCreditosUI : MonoBehaviour
 {
@@ -95,29 +95,63 @@ public class HUDCreditosUI : MonoBehaviour
 
     private void OnGUI()
     {
-        if (gestorCreditos == null) return;
-        InicializarEstilos();
+        if (gestorCreditos == null)
+            return;
 
-        float anchoPanel = 360f;
-        float margen = 14f;
-        float posX = Screen.width - anchoPanel - margen;
-
-        GUILayout.BeginArea(new Rect(posX, margen, anchoPanel, 115f), estiloPanel);
-        GUILayout.Label($"CRÉDITOS DISPONIBLES: {gestorCreditos.SaldoActual} ₡", estiloTitulo);
-        GUILayout.Label($"Generación solar: +{gestorCreditos.CreditosPorIntervaloSolar} ₡ cada {gestorCreditos.IntervaloGeneracionSegundos:0}s (próx. en {gestorCreditos.TiempoRestanteSiguienteAbono:0.0}s)", estiloTexto);
-
-        if (colocadorInfraestructura != null && colocadorInfraestructura.EquipoSeleccionadoActual != null)
+        using (new InterfazVivero.Escala())
         {
-            var eq = colocadorInfraestructura.EquipoSeleccionadoActual;
-            GUILayout.Label($"Equipo activo: {eq.nombre} | Costo: {eq.costoCreditos} ₡ [Teclas 1-3]", estiloTexto);
-        }
-        GUILayout.EndArea();
+            float x = InterfazVivero.Ancho - 356;
 
-        if (!string.IsNullOrEmpty(mensajeAlerta))
-        {
-            float anchoAlerta = 460f;
-            float posXAlerta = Screen.width - anchoAlerta - margen;
-            GUI.Box(new Rect(posXAlerta, margen + 124f, anchoAlerta, 42f), mensajeAlerta, estiloAlerta);
+            InterfazVivero.Panel(
+                new Rect(x, 16, 340, 164),
+                InterfazVivero.Oro);
+
+            InterfazVivero.Texto(
+                new Rect(x + 14, 25, 312, 22),
+                "CREDITOS DISPONIBLES", 15,
+                InterfazVivero.Oro, true);
+
+            InterfazVivero.Texto(
+                new Rect(x + 14, 48, 312, 36),
+                gestorCreditos.SaldoActual.ToString(), 32,
+                InterfazVivero.Blanco, true);
+
+            InterfazVivero.Texto(
+                new Rect(x + 14, 90, 312, 20),
+                $"Solar +{gestorCreditos.CreditosPorIntervaloSolar} cada " +
+                $"{gestorCreditos.IntervaloGeneracionSegundos:0}s",
+                14, InterfazVivero.Verde);
+
+            InterfazVivero.Texto(
+                new Rect(x + 14, 111, 312, 18),
+                $"Proximo abono: {gestorCreditos.TiempoRestanteSiguienteAbono:0.0}s",
+                13, InterfazVivero.Secundario);
+
+            if (colocadorInfraestructura != null &&
+                colocadorInfraestructura.EquipoSeleccionadoActual != null)
+            {
+                var equipo =
+                    colocadorInfraestructura.EquipoSeleccionadoActual;
+
+                InterfazVivero.Texto(
+                    new Rect(x + 14, 132, 312, 34),
+                    $"{equipo.nombre} | Costo: {equipo.costoCreditos}",
+                    13, InterfazVivero.Oro, true,
+                    TextAnchor.MiddleLeft, true);
+            }
+
+            if (!string.IsNullOrEmpty(mensajeAlerta))
+            {
+                InterfazVivero.Panel(
+                    new Rect(x, 192, 340, 76),
+                    InterfazVivero.Alerta);
+
+                InterfazVivero.Texto(
+                    new Rect(x + 12, 202, 316, 56),
+                    mensajeAlerta, 14,
+                    InterfazVivero.Alerta, true,
+                    TextAnchor.MiddleCenter, true);
+            }
         }
     }
 }

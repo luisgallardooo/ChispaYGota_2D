@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 
@@ -163,26 +163,26 @@ public class GestorInspeccionMovil : MonoBehaviour
             GameResultManager.EstadoPartida.EnCurso)
             return;
 
-        float ancho = Mathf.Min(500f, Screen.width - 20f);
+        using (new InterfazVivero.Escala())
+        {
+            float x = InterfazVivero.Ancho / 2 - 300;
+            float y = InterfazVivero.Alto - 88;
 
-        GUI.Box(
-            new Rect(
-                (Screen.width - ancho) / 2f,
-                Screen.height - 80f,
-                ancho,
-                65f
-            ),
-            "Inspeccion movil - UT 1721"
-        );
+            InterfazVivero.Panel(
+                new Rect(x, y, 600, 72),
+                InterfazVivero.Agua);
 
-        GUI.Label(
-            new Rect(
-                (Screen.width - ancho) / 2f + 10f,
-                Screen.height - 52f,
-                ancho - 20f,
-                30f
-            ),
-            mensaje
-        );
+            InterfazVivero.Texto(
+                new Rect(x + 16, y + 8, 568, 22),
+                "INSPECCION MOVIL", 15,
+                InterfazVivero.Agua, true,
+                TextAnchor.MiddleCenter);
+
+            InterfazVivero.Texto(
+                new Rect(x + 16, y + 32, 568, 30),
+                mensaje, 15,
+                InterfazVivero.Blanco, false,
+                TextAnchor.MiddleCenter, true);
+        }
     }
 }

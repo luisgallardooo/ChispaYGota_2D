@@ -96,38 +96,74 @@ public class SiloManager : MonoBehaviour
 
     private void OnGUI()
     {
-        float porcentaje = AguaActual / capacidadMaxima;
-
-        GUI.Box(new Rect(10, 10, 250, 100), "Silo principal");
-
-        GUI.Label(new Rect(20, 35, 230, 20),
-            "Agua: " + porcentaje.ToString("P0"));
-
-        Color colorAnterior = GUI.color;
-
-        GUI.color = Color.gray;
-
-        GUI.DrawTexture(new Rect(20, 58, 230, 15),
-            Texture2D.whiteTexture);
-
-        if (EstadoActual == EstadoSilo.Normal)
-            GUI.color = Color.cyan;
-        else if (EstadoActual == EstadoSilo.Critico)
-            GUI.color = Color.yellow;
-        else
-            GUI.color = Color.red;
-
-        if (porcentaje > 0f)
+        using (new InterfazVivero.Escala())
         {
-            GUI.DrawTexture(
-                new Rect(20, 58, 230 * porcentaje, 15),
-                Texture2D.whiteTexture);
+            var u = new Rect(16, 16, 290, 164);
+
+            float agua = AguaActual /
+                Mathf.Max(1f, capacidadMaxima);
+
+            float integridad = IntegridadActual /
+                Mathf.Max(1f, integridadMaxima);
+
+            Color estado = EstadoActual == EstadoSilo.Normal
+                ? InterfazVivero.Verde
+                : EstadoActual == EstadoSilo.Critico
+                    ? InterfazVivero.Oro
+                    : InterfazVivero.Alerta;
+
+            InterfazVivero.Panel(u, estado);
+
+            InterfazVivero.Texto(
+                new Rect(30, 25, 262, 24),
+                "SILO PRINCIPAL", 16,
+                InterfazVivero.Verde, true);
+
+            InterfazVivero.Texto(
+                new Rect(30, 55, 262, 20),
+                $"Agua disponible: {agua:P0}", 15,
+                InterfazVivero.Blanco);
+
+            InterfazVivero.Barra(
+                new Rect(30, 80, 262, 10),
+                agua, InterfazVivero.Agua);
+
+            InterfazVivero.Texto(
+                new Rect(30, 97, 262, 20),
+                $"Integridad: {integridad:P0}", 15,
+                InterfazVivero.Blanco);
+
+            InterfazVivero.Barra(
+                new Rect(30, 121, 262, 10),
+                integridad, InterfazVivero.Verde);
+
+            InterfazVivero.Texto(
+                new Rect(30, 140, 262, 25),
+                $"Estado: {EstadoActual}", 14,
+                estado, true);
+
+            InterfazVivero.Panel(
+                new Rect(
+                    InterfazVivero.Ancho / 2 - 160,
+                    16, 320, 55),
+                InterfazVivero.Verde);
+
+            InterfazVivero.Texto(
+                new Rect(
+                    InterfazVivero.Ancho / 2 - 160,
+                    20, 320, 25),
+                "CHISPA & GOTA", 20,
+                InterfazVivero.Blanco, true,
+                TextAnchor.MiddleCenter);
+
+            InterfazVivero.Texto(
+                new Rect(
+                    InterfazVivero.Ancho / 2 - 160,
+                    45, 320, 18),
+                "VIVERO INTELIGENTE", 12,
+                InterfazVivero.Verde, false,
+                TextAnchor.MiddleCenter);
         }
-
-        GUI.Label(new Rect(20, 78, 230, 25),
-            "Estado: " + EstadoActual);
-
-        GUI.color = colorAnterior;
     }
 
     // Metodos temporales de comprobacion.
