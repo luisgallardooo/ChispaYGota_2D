@@ -93,6 +93,106 @@ public class HUDCreditosUI : MonoBehaviour
         return tex;
     }
 
+    private GestorEstadoHidricoPlantas gestorHidricoUI;
+    private Camera camaraHidratacion;
+
+    private void Start()
+    {
+        gestorHidricoUI =
+            FindAnyObjectByType<GestorEstadoHidricoPlantas>();
+
+        camaraHidratacion = Camera.main;
+    }
+
+    private void DibujarHidratacion()
+    {
+        if (gestorHidricoUI == null ||
+            camaraHidratacion == null)
+            return;
+
+        float escala = InterfazVivero.Factor;
+
+        foreach (var registro in gestorHidricoUI.Plantas)
+        {
+            var planta = registro.Value;
+
+            if (planta == null)
+                continue;
+
+            Vector3 pantalla =
+                camaraHidratacion.WorldToScreenPoint(
+                    planta.posicionMundo);
+
+            if (pantalla.z <= 0f)
+                continue;
+
+            float x = pantalla.x / escala;
+
+            float y =
+                (Screen.height - pantalla.y) / escala;
+
+            Rect indicador =
+                new Rect(x - 43f, y - 46f, 86f, 28f);
+
+            if (indicador.xMin < 0f ||
+                indicador.yMin < 0f ||
+                indicador.xMax > InterfazVivero.Ancho ||
+                indicador.yMax > InterfazVivero.Alto)
+                continue;
+
+            if (InterfazVivero.PunteroSobreHUD(
+                new Vector2(
+                    indicador.center.x * escala,
+                    Screen.height -
+                    indicador.center.y * escala)))
+                continue;
+
+            Color color;
+
+            if (!planta.esViable ||
+                planta.hidratacion <= 0f)
+            {
+                color = InterfazVivero.Alerta;
+            }
+            else if (planta.enEstadoCritico)
+            {
+                color = InterfazVivero.Oro;
+            }
+            else if (planta.hidratacion < 100f)
+            {
+                color = InterfazVivero.Agua;
+            }
+            else
+            {
+                color = InterfazVivero.Verde;
+            }
+
+            InterfazVivero.Rectangulo(
+                indicador,
+                InterfazVivero.Fondo);
+
+            string texto = planta.esViable
+                ? $"{planta.hidratacion:0}%"
+                : "NO VIABLE";
+
+            InterfazVivero.Texto(
+                new Rect(
+                    indicador.x + 2,
+                    indicador.y + 1,
+                    82, 17),
+                texto, 12, color, true,
+                TextAnchor.MiddleCenter);
+
+            InterfazVivero.Barra(
+                new Rect(
+                    indicador.x + 5,
+                    indicador.y + 20,
+                    76, 5),
+                planta.hidratacion / 100f,
+                color);
+        }
+    }
+
     private Vector2 scrollConstruccion;
 
     private void DibujarConstruccion()
@@ -224,6 +324,7 @@ public class HUDCreditosUI : MonoBehaviour
                     TextAnchor.MiddleLeft, true);
             }
 
+            DibujarHidratacion();
             DibujarConstruccion();
 
             if (!string.IsNullOrEmpty(mensajeAlerta))
