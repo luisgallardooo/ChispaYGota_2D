@@ -3253,7 +3253,7 @@ MonoBehaviour:
   tasaPerdidaEstresPorSegundo: 25
   tiempoToleranciaCeroSegundos: 5
   aplicarEstresContinuo: 0
-  prefabIndicadorEstado: {fileID: 0}
+  prefabIndicadorEstado: {fileID: 9059968403114471451, guid: eb9bae2399f50954a980bad41346af21, type: 3}
   colorNormal: {r: 0, g: 1, b: 0, a: 1}
   colorCritico: {r: 1, g: 0.55, b: 0, a: 1}
   colorNoViable: {r: 0.35, g: 0.35, b: 0.35, a: 1}
