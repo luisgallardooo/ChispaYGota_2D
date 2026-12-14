@@ -137,6 +137,21 @@ public class VectorSpawner : MonoBehaviour
             intensidadAsignada = configuracionPorVector[indiceVector].intensidad;
         }
 
+        GenerarUnVector(tipoAsignado, intensidadAsignada, velocidadVector);
+    }
+
+    public VectorRouteMover GenerarUnVector(TipoAmenaza tipo, float intensidad, float velocidad)
+    {
+        if (_rutaMundo.Count == 0)
+        {
+            ConstruirRutaMundo();
+        }
+
+        if (_rutaMundo.Count == 0 || vectorPrefab == null)
+        {
+            return null;
+        }
+
         Vector2 inicio = _rutaMundo[0];
         GameObject instancia = Instantiate(
             vectorPrefab,
@@ -148,7 +163,7 @@ public class VectorSpawner : MonoBehaviour
         VectorAmenaza amenaza = instancia.GetComponent<VectorAmenaza>();
         if (amenaza != null)
         {
-            amenaza.Configurar(tipoAsignado, intensidadAsignada, velocidadVector);
+            amenaza.Configurar(tipo, intensidad, velocidad);
         }
         else
         {
@@ -158,12 +173,14 @@ public class VectorSpawner : MonoBehaviour
         VectorRouteMover mover = instancia.GetComponent<VectorRouteMover>();
         if (mover != null)
         {
-            mover.InitializeRoute(_rutaMundo, velocidadVector);
+            mover.InitializeRoute(_rutaMundo, velocidad);
             mover.StartMovement();
         }
         else
         {
             Debug.LogWarning("VectorSpawner: el prefab instanciado no tiene VectorRouteMover.", instancia);
         }
+
+        return mover;
     }
 }
