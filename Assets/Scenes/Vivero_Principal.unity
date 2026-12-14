@@ -3833,7 +3833,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbd5e5b7fa49fba4ca8f6fe2d1efe2f0, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::GestorEstadoHidricoPlantas
   gridManager: {fileID: 1643141675}
   hidratacionInicial: 100
