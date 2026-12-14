@@ -3909,7 +3909,7 @@ MonoBehaviour:
   silo: {fileID: 909530716}
   resultado: {fileID: 1315626543}
   camaraPrincipal: {fileID: 0}
-  umbralDeteccion: 30
+  umbralDeteccion: 70
   recuperacionHidratacion: 20
   consumoAgua: 1
 --- !u!1660057539 &9223372036854775807
