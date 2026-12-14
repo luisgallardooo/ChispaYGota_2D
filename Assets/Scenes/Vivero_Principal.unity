@@ -3756,7 +3756,10 @@ MonoBehaviour:
   - nombre: Sensor de Humedad
     prefab: {fileID: 6712545261303910099, guid: 826256e031a39814c86d04d289d2508b, type: 3}
     costoCreditos: 25
-  indiceSeleccionado: 0
+  - nombre: "C\xE1mara T\xE9rmica SBC"
+    prefab: {fileID: 6712545261303910099, guid: 292d3087769e83d4b9370715b6167c4f, type: 3}
+    costoCreditos: 25
+  indiceSeleccionado: 1
   contenedorEquipos: {fileID: 1988400341}
 --- !u!114 &1988400340
 MonoBehaviour:
@@ -3803,8 +3806,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f35d13b3ec1aca4e992e2ae4f178f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HUDCreditosUI
-  gestorCreditos: {fileID: 0}
-  colocadorInfraestructura: {fileID: 0}
+  gestorCreditos: {fileID: 1988400340}
+  colocadorInfraestructura: {fileID: 1988400339}
   duracionAlertaSegundos: 3
 --- !u!1 &927691612
 GameObject:
